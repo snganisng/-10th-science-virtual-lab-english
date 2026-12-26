@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="color-scheme" content="only light">
+  <style>:root{color-scheme:only light}html{background:#f1f5f9}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S. Nagoorgani – Class 10 Science Virtual Lab (English Medium)</title>
+  <meta name="theme-color" content="#07152f">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --lab-bg: #fffdf5;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #1e293b;
+      --blue: #0284c7;
+      --indigo: #4338ca;
+      --green: #15803d;
+      --amber: #d97706;
+      --red: #dc2626;
+      --purple: #7e22ce;
+      --rose: #be123c;
+      --shadow: 0 5px 0 #1e293b;
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100vh; font-family: var(--font); background: var(--bg);
+      color: var(--ink); line-height: 1.5; overflow-x: hidden;
+    }
+    body {
+      display: flex; flex-direction: column;
+      background-image: radial-gradient(rgba(15,23,42,0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: linear-gradient(105deg, #07152f, #172554 58%, #164e63);
+      color: #fff; border-bottom: 4px solid #fbbf24;
+      padding: 10px 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .topbar-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .brand-badge {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #4338ca);
+      border: 2px solid #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 24px; box-shadow: 0 3px 0 #020617;
+    }
+    .brand h1 { font-size: clamp(15px, 2.4vw, 20px); font-weight: 800; color: #fde047; line-height: 1.2; }
+    .brand p { font-size: 11px; color: #cbd5e1; }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tbtn {
+      font-family: var(--font); font-size: 12px; font-weight: 800;
+      padding: 7px 12px; border-radius: 10px; border: 2px solid #fff;
+      background: #334155; color: #fff; cursor: pointer;
+    }
+    .tbtn:hover { background: #475569; }
+    .prog-pill {
+      background: #15803d; border: 2px solid #86efac; color: #fff;
+      font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+    }
+
+    main#app { flex: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 18px 14px 36px; }
+
+    .hero {
+      background: radial-gradient(circle at 10% 0%, #dbeafe, transparent 38%), linear-gradient(135deg, #fff, #ecfeff 55%, #eef2ff);
+      border: 3px solid #0f2a50; border-radius: 22px; padding: 22px 18px;
+      text-align: center; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .hero h2 { font-size: clamp(20px, 3vw, 28px); font-weight: 900; margin-bottom: 6px; color: #102a56; }
+    .hero p { font-size: 14px; color: var(--muted); max-width: 780px; margin: 0 auto 14px; }
+    .pbar-wrap {
+      max-width: 460px; height: 18px; margin: 0 auto 14px;
+      background: #e2e8f0; border: 2px solid var(--border); border-radius: 999px; overflow: hidden;
+    }
+    .pbar-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #16a34a, #f59e0b); transition: width 0.4s ease; }
+
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .pill {
+      font-family: var(--font); font-size: 13px; font-weight: 800;
+      padding: 8px 14px; border-radius: 999px; border: 2.5px solid var(--border);
+      background: #fff; cursor: pointer; box-shadow: 0 3px 0 var(--border);
+    }
+    .pill.active { background: #4338ca; color: #fff; }
+
+    .gani-tools { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px auto 4px; }
+    .gani-tools button {
+      font-family: inherit; border: 2px solid #102a56; border-radius: 12px;
+      padding: 8px 13px; font-weight: 800; background: #fff; color: #102a56;
+      cursor: pointer; box-shadow: 0 3px 0 #102a56;
+    }
+    .gani-tools button.primary { background: #0e7490; color: #fff; border-color: #083344; }
+    .gani-search {
+      display: block; width: min(100%, 540px); margin: 14px auto 0;
+      padding: 11px 15px; border: 2px solid #64748b; border-radius: 14px;
+      font: inherit; background: #fff; color: #0f172a;
+    }
+
+    .gani-panel {
+      background: #fff; border: 2px solid #cbd5e1; border-radius: 18px;
+      padding: 14px 16px; margin: 14px 0 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.08);
+    }
+    .gani-panel h3 { font-size: 16px; margin-bottom: 8px; color: #0e3a66; }
+    .gani-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .gani-stat { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 13px; padding: 10px; text-align: center; }
+    .gani-stat strong { display: block; font-size: 22px; color: #1d4ed8; }
+    .gani-stat span { font-size: 11px; color: #334155; font-weight: 700; }
+
+    .sub-sec { margin-bottom: 26px; }
+    .sub-head {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+      padding-bottom: 6px; border-bottom: 3px solid var(--border);
+    }
+    .sub-icon {
+      width: 38px; height: 38px; border-radius: 10px; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 14px; }
+    .card {
+      font-family: var(--font); text-align: left; background: #fff;
+      border: 3px solid var(--border); border-radius: 18px; padding: 15px;
+      box-shadow: var(--shadow); cursor: pointer; display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 9px 0 var(--border); background: #fffef2; }
+    .card.done { border-color: var(--green); background: #f0fdf4; box-shadow: 0 5px 0 var(--green); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .c-emoji {
+      width: 48px; height: 48px; border-radius: 14px; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+    }
+    .badge-num { background: #0f172a; color: #fde047; font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 8px; }
+    .badge-done {
+      background: #dcfce7; color: #166534; border: 1.5px solid #16a34a;
+      font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 8px; margin-left: 4px;
+    }
+    .card h4 { font-size: 14px; font-weight: 800; line-height: 1.35; }
+    .card-cta { margin-top: auto; font-size: 12px; font-weight: 800; color: #0284c7; }
+    .gani-card-hidden { display: none !important; }
+
+    .c-physics { background: #0284c7; }
+    .c-chemistry { background: #7e22ce; }
+    .c-botany { background: #15803d; }
+    .c-zoology { background: #be123c; }
+
+    .exp-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .btn {
+      font-family: var(--font); font-size: 13px; font-weight: 800;
+      padding: 9px 14px; border-radius: 12px; border: 2.5px solid var(--border);
+      background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 #0f172a;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.95); }
+    .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #0f172a; }
+    .btn-blue { background: #0284c7; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-amber { background: #f59e0b; color: #0f172a; }
+    .btn-red { background: #dc2626; color: #fff; }
+    .btn-purple { background: #7e22ce; color: #fff; }
+
+    .exp-shell { background: var(--lab-bg); border: 3px solid var(--border); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); }
+    .exp-title { font-size: clamp(18px, 2.5vw, 24px); font-weight: 900; margin-top: 6px; }
+
+    .lab-card {
+      background: #fff; color: #0f172a; border: 2.5px solid #0f766e;
+      border-radius: 16px; padding: 15px; margin: 14px 0; box-shadow: 0 6px 0 #0f766e44;
+    }
+    .lab-card h3 { margin: 0 0 8px; color: #0f766e; font-size: 16px; }
+    .lab-off { display: none !important; }
+    .lab-next {
+      margin: 12px 0 4px; padding: 11px 18px; border: 0; border-radius: 10px;
+      background: #0f766e; color: #fff; font: bold 14px var(--font);
+      box-shadow: 0 4px 0 #134e4a; cursor: pointer;
+    }
+    .lab-next:active { transform: translateY(3px); box-shadow: 0 1px 0 #134e4a; }
+    .shelf, .tray {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+      padding: 14px; border-radius: 12px; min-height: 96px; perspective: 600px;
+    }
+    .shelf { background: linear-gradient(#e2e8f0, #cbd5e1); border-bottom: 12px solid #92400e; }
+    .tray {
+      background: repeating-linear-gradient(95deg, #b7793e 0 22px, #a96c34 22px 44px);
+      margin-top: 12px; border-bottom: 14px solid #6b3f17;
+    }
+    .obj {
+      width: 116px; min-height: 92px; padding: 8px 6px; border: 2px solid #334155;
+      border-radius: 12px; background: linear-gradient(145deg, #fff, #e2e8f0);
+      color: #0f172a; box-shadow: 4px 7px 0 #47556966; transform: rotateX(10deg);
+      font-family: var(--font); font-weight: 800; font-size: 11.5px; line-height: 1.3;
+      cursor: pointer; transition: transform .15s;
+    }
+    .obj:active { transform: scale(0.95); }
+    .lab-log { margin: 8px 0 0; padding-left: 22px; font-size: 13px; font-weight: 700; color: #1e293b; }
+
+    .split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; margin: 14px 0; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+
+    .stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 3px solid var(--border); border-radius: 18px; padding: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 290px; position: relative; box-shadow: 0 10px 0 #6b3f1744, inset 0 4px 12px rgba(15,23,42,0.08);
+    }
+    .controls {
+      background: #f8fafc; border: 3px solid var(--border); border-radius: 18px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .controls h3 { font-size: 14px; font-weight: 900; border-bottom: 2px solid #cbd5e1; padding-bottom: 6px; }
+    .status-pill {
+      margin-top: 12px; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+      background: #e0f2fe; color: #075985; border: 2px solid #0284c7; text-align: center;
+    }
+    .status-pill.ok { background: #dcfce7; color: #166534; border-color: #16a34a; }
+    .status-pill.warn { background: #fef3c7; color: #92400e; border-color: #d97706; }
+
+    .s-group { background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 9px 11px; }
+    .s-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 5px; }
+    .s-val { font-family: 'Courier New', monospace; font-weight: 900; color: #4338ca; background: #eef2ff; border: 1.5px solid #a5b4fc; padding: 1px 7px; border-radius: 6px; }
+    input[type="range"].sl { width: 100%; accent-color: #0284c7; cursor: pointer; }
+
+    .table-wrap { overflow-x: auto; background: #fff; border: 2.5px solid var(--border); border-radius: 14px; margin-bottom: 12px; }
+    table.obs { width: 100%; border-collapse: collapse; font-size: 13px; text-align: center; }
+    table.obs th { background: #0f172a; color: #fde047; padding: 8px; border: 1px solid #334155; }
+    table.obs td { padding: 7px 8px; border: 1px solid #cbd5e1; font-weight: 600; }
+
+    .calc-box { background: #eff6ff; border: 2.5px solid #0284c7; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; font-size: 13px; }
+    .calc-box h3 { font-size: 14px; font-weight: 900; color: #0369a1; margin-bottom: 4px; }
+    .conc-box { background: #f0fdf4; border: 3px solid #15803d; border-radius: 14px; padding: 12px 14px; }
+    .conc-box h3 { font-size: 14px; font-weight: 900; color: #166534; margin-bottom: 4px; }
+    .conc-box p { font-size: 14px; font-weight: 700; color: #14532d; }
+
+    @keyframes rise {
+      0% { transform: translateY(0); opacity: 0.95; }
+      100% { transform: translateY(-70px); opacity: 0; }
+    }
+    .anim-rise { animation: rise 1.5s infinite ease-in; }
+
+    @keyframes flicker {
+      0%, 100% { transform: scaleY(1) rotate(-2deg); }
+      50% { transform: scaleY(1.18) rotate(2deg); }
+    }
+    .anim-flame { transform-box: fill-box; transform-origin: bottom center; animation: flicker 0.16s infinite alternate; }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.06); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.04); }
+    }
+    .anim-heart { transform-box: fill-box; transform-origin: center; animation: heartbeat 1.1s infinite ease-in-out; }
+
+    #toast {
+      position: fixed; bottom: 56px; right: 14px; z-index: 999;
+      background: #0f172a; color: #fde047; border: 3px solid #22c55e;
+      border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 800; display: none;
+    }
+    footer.gani-footer {
+      margin-top: auto; background: #07152f; color: #dbeafe;
+      border-top: 4px solid #f59e0b; padding: 14px 16px; text-align: center; font-size: 13px; font-weight: 700;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .col { display: flex; flex-direction: column; gap: 8px; }
+    .hidden { display: none !important; }
+    .w-full { width: 100%; }
+    @media print { .topbar, .gani-tools, .filters, .gani-search, .gani-footer, #toast { display: none !important; } body { background: #fff; } }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-badge">🔬</div>
+        <div>
+          <h1>S. Nagoorgani – Class 10 Science Virtual Lab</h1>
+          <p>3D-Style Interactive Practical Guide &bull; 14 Experiments</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="tbtn" onclick="goHome()">🏠 Home</button>
+        <button class="tbtn" id="soundBtn" onclick="toggleSound()">🔊 Sound: ON</button>
+        <div class="prog-pill" id="progPill">🏆 0 / 14 Done</div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+  <div id="toast"></div>
+
+  <footer class="gani-footer">
+    © S. Nagoorgani • Class 10 English Medium Science Virtual Lab • Learn, Experiment, Achieve
+  </footer>
+
+  <script>
+    let soundOn = true, audioCtx = null;
+    function getAudio() {
+      if (!soundOn) return null;
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function sfx(type) {
+      const ctx = getAudio(); if (!ctx) return;
+      try {
+        const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        if (type === 'click') {
+          o.type = 'triangle'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(260, t + 0.06);
+          g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07); o.start(t); o.stop(t + 0.07);
+        } else if (type === 'chime') {
+          o.type = 'triangle'; o.frequency.setValueAtTime(523.25, t); o.frequency.setValueAtTime(659.25, t + 0.09); o.frequency.setValueAtTime(783.99, t + 0.18);
+          g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.36); o.start(t); o.stop(t + 0.38);
+        } else {
+          o.type = 'sine'; o.frequency.setValueAtTime(440, t); o.frequency.exponentialRampToValueAtTime(660, t + 0.05);
+          g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06); o.start(t); o.stop(t + 0.06);
+        }
+      } catch (e) {}
+    }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+      if (soundOn) sfx('click');
+    }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.style.display = 'block';
+      clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
+    const TOTAL = 14;
+    let doneSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem('tn10_lab_en_v1') || '[]');
+      if (Array.isArray(saved)) doneSet = new Set(saved);
+    } catch (e) {}
+    let activeFilter = 'all';
+
+    function updateProg() {
+      const el = document.getElementById('progPill');
+      if (el) el.textContent = `🏆 ${doneSet.size} / ${TOTAL} Done`;
+      const d = document.getElementById('gani-done'), l = document.getElementById('gani-left'), p = document.getElementById('gani-percent');
+      if (d) d.textContent = doneSet.size;
+      if (l) l.textContent = TOTAL - doneSet.size;
+      if (p) p.textContent = Math.round((doneSet.size / TOTAL) * 100) + '%';
+    }
+    function markDone(id) {
+      if (!doneSet.has(id)) {
+        doneSet.add(id);
+        try { localStorage.setItem('tn10_lab_en_v1', JSON.stringify(Array.from(doneSet))); } catch (e) {}
+        updateProg();
+      }
+      sfx('chime'); toast(`Experiment ${id} completed successfully! ✓`);
+      const b = document.getElementById('done-btn-' + id);
+      if (b) { b.textContent = '✓ Done'; b.className = 'btn btn-green'; }
+    }
+
+    const SUBJECTS = [
+      { id: 'physics', name: 'Physics', full: 'Physics', icon: '⚡', cls: 'c-physics' },
+      { id: 'chemistry', name: 'Chemistry', full: 'Chemistry', icon: '🧪', cls: 'c-chemistry' },
+      { id: 'botany', name: 'Botany', full: 'Bio - Botany', icon: '🌿', cls: 'c-botany' },
+      { id: 'zoology', name: 'Zoology', full: 'Bio - Zoology', icon: '🫀', cls: 'c-zoology' }
+    ];
+
+    const EXPS = [
+      { id: 1, subject: 'physics', icon: '⚖️', title: 'Determination of weight of an object using Principle of Moments' },
+      { id: 2, subject: 'physics', icon: '🔍', title: 'Determination of focal length of a convex lens (u-v method)' },
+      { id: 3, subject: 'physics', icon: '🔌', title: 'Determination of resistivity of a coil (Circuit, V-I Graph & Screw Gauge)' },
+      { id: 4, subject: 'chemistry', icon: '🌡️', title: 'Identification of Exothermic and Endothermic reactions' },
+      { id: 5, subject: 'chemistry', icon: '🧂', title: 'Determination of solubility of a salt (Saturated / Unsaturated)' },
+      { id: 6, subject: 'chemistry', icon: '🔥', title: 'Testing the water of hydration of a salt (CuSO₄·5H₂O)' },
+      { id: 7, subject: 'chemistry', icon: '💧', title: 'Test to identify Acid or Base (Dropper Test)' },
+      { id: 8, subject: 'botany', icon: '🫧', title: 'Photosynthesis – Test tube and funnel experiment (Hydrilla)' },
+      { id: 9, subject: 'botany', icon: '🌺', title: 'Parts of a Flower (Hibiscus dissection)' },
+      { id: 10, subject: 'botany', icon: '🧬', title: 'To study the Law of Dominance (Mendel Monohybrid Cross)' },
+      { id: 11, subject: 'botany', icon: '🔬', title: 'T.S. of Dicot Stem and Dicot Root' },
+      { id: 12, subject: 'zoology', icon: '🫀', title: 'Identification of Models (Human Heart & Human Brain)' },
+      { id: 13, subject: 'zoology', icon: '🩸', title: 'Identification of Blood Cells (RBC & WBC)' },
+      { id: 14, subject: 'zoology', icon: '🦋', title: 'Identification of Endocrine Glands (Thyroid & Pancreas)' }
+    ];
+
+    function setFilter(f) { activeFilter = f; sfx('click'); goHome(false); }
+
+    function goHome(play = true) {
+      if (play) sfx('click');
+      const pct = Math.round((doneSet.size / TOTAL) * 100);
+      let pills = `<button class="pill ${activeFilter === 'all' ? 'active' : ''}" onclick="setFilter('all')">All (${TOTAL})</button>`;
+      SUBJECTS.forEach(s => {
+        const cnt = EXPS.filter(e => e.subject === s.id).length;
+        pills += `<button class="pill ${activeFilter === s.id ? 'active' : ''}" onclick="setFilter('${s.id}')">${s.icon} ${s.name} (${cnt})</button>`;
+      });
+
+      let html = `
+        <section class="hero">
+          <h2>🎓 S. Nagoorgani's Class 10 Science Virtual Lab</h2>
+          <p>Arrange apparatus, record observations, perform calculations, and get instant dynamic conclusions.</p>
+          <div class="pbar-wrap"><div class="pbar-fill" style="width:${pct}%"></div></div>
+          <div class="filters">${pills}</div>
+          <div class="gani-tools">
+            <button class="primary" onclick="document.getElementById('gani-dashboard').scrollIntoView({behavior:'smooth'})">📊 My Progress</button>
+            <button onclick="openCert()">🏅 Certificate</button>
+            <button onclick="window.print()">🖨️ Print</button>
+          </div>
+          <input class="gani-search" id="gani-search" placeholder="🔎 Search experiments / subjects…" oninput="filterSearch(this.value)">
+        </section>
+        <section class="gani-panel" id="gani-dashboard">
+          <h3>🌟 Learning Progress</h3>
+          <div class="gani-stats">
+            <div class="gani-stat"><strong id="gani-done">${doneSet.size}</strong><span>Completed</span></div>
+            <div class="gani-stat"><strong id="gani-left">${TOTAL - doneSet.size}</strong><span>Remaining</span></div>
+            <div class="gani-stat"><strong id="gani-percent">${pct}%</strong><span>Progress</span></div>
+          </div>
+        </section>
+      `;
+
+      const listSubs = activeFilter === 'all' ? SUBJECTS : SUBJECTS.filter(s => s.id === activeFilter);
+      listSubs.forEach(sub => {
+        const items = EXPS.filter(e => e.subject === sub.id);
+        html += `<div class="sub-sec"><div class="sub-head"><div class="sub-icon ${sub.cls}">${sub.icon}</div><h3>${sub.full}</h3></div><div class="grid">`;
+        items.forEach(exp => {
+          const isDone = doneSet.has(exp.id);
+          html += `
+            <button class="card ${isDone ? 'done' : ''}" onclick="openExp(${exp.id})">
+              <div class="card-top">
+                <div class="c-emoji ${sub.cls}">${exp.icon}</div>
+                <div><span class="badge-num">#${exp.id}</span>${isDone ? '<span class="badge-done">✓ Done</span>' : ''}</div>
+              </div>
+              <h4>${exp.title}</h4>
+              <div class="card-cta">Start Experiment &rarr;</div>
+            </button>
+          `;
+        });
+        html += `</div></div>`;
+      });
+
+      document.getElementById('app').innerHTML = html;
+      updateProg();
+      if (play) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterSearch(q) {
+      q = q.trim().toLowerCase();
+      document.querySelectorAll('.card').forEach(c => c.classList.toggle('gani-card-hidden', !!q && !c.innerText.toLowerCase().includes(q)));
+      document.querySelectorAll('.sub-sec').forEach(sec => {
+        const cards = [...sec.querySelectorAll('.card')];
+        sec.classList.toggle('gani-card-hidden', cards.length > 0 && cards.every(c => c.classList.contains('gani-card-hidden')));
+      });
+    }
+
+    function openCert() {
+      if (doneSet.size < TOTAL) { alert(`Please complete all ${TOTAL} experiments to get the certificate. Currently ${doneSet.size}/${TOTAL} completed.`); return; }
+      const w = window.open('', '_blank'); if (!w) { alert('Please allow pop-ups.'); return; }
+      w.document.write(`<!doctype html><html lang="en"><meta charset="utf-8"><title>Class 10 Science Certificate</title><style>body{font-family:serif;padding:30px;text-align:center;color:#102a56}.paper{border:12px double #b7791f;padding:50px}</style><div class="paper"><h1>🏅 Certificate of Completion</h1><h2>Class 10 Science Virtual Lab</h2><p>Awarded for successfully completing all <b>14 experiments</b> in <b>S. Nagoorgani's</b> Virtual Science Lab.</p><p>Date: ${new Date().toLocaleDateString('en-IN')}</p><button onclick="print()">Print / PDF</button></div></html>`);
+      w.document.close();
+    }
+
+    function shell(cfg) {
+      const isDone = doneSet.has(cfg.id);
+      return `
+        <div class="exp-nav">
+          <button class="btn" onclick="goHome()">← Home</button>
+          <div class="row">
+            <button class="btn btn-amber" onclick="openExp(${cfg.id})">↺ Reset</button>
+            <button id="done-btn-${cfg.id}" class="btn ${isDone ? 'btn-green' : ''}" onclick="markDone(${cfg.id})">${isDone ? '✓ Done' : 'Mark as Done'}</button>
+          </div>
+        </div>
+        <div class="exp-shell">
+          <span class="badge-num">Experiment #${cfg.id}</span>
+          <h2 class="exp-title">${cfg.title}</h2>
+          <div class="lab-card"><h3>🎯 Aim</h3><p style="font-size:14px;font-weight:700">${cfg.aim}</p></div>
+          <div class="split">
+            <div class="stage">${cfg.stageHtml}</div>
+            <div class="controls">${cfg.ctrlHtml}</div>
+          </div>
+          ${cfg.extraHtml || ''}
+          <div class="calc-box"><h3>🧮 Calculation / Observation</h3><div id="calc-b-${cfg.id}">Details will appear here after recording observations.</div></div>
+          <div class="conc-box"><h3>✅ Conclusion</h3><p id="conc-${cfg.id}">Conclusion not calculated yet.</p></div>
+        </div>
+      `;
+    }
+
+    function openExp(id) {
+      sfx('click');
+      const map = { 1: e1, 2: e2, 3: e3, 4: e4, 5: e5, 6: e6, 7: e7, 8: e8, 9: e9, 10: e10, 11: e11, 12: e12, 13: e13, 14: e14 };
+      document.getElementById('app').innerHTML = map[id]();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let e1Rows = [], e1Unk = 1.25;
+    function e1() {
+      e1Rows = [];
+      return shell({
+        id: 1, title: '1. Determination of Weight using Principle of Moments',
+        aim: 'To find the unknown weight W₁ using anticlockwise moment (W₁ × d₁) = clockwise moment (W₂ × d₂).',
+        stageHtml: `<svg viewBox="0 0 560 220" class="w-full" style="max-width:520px">
+          <polygon points="280,102 252,190 308,190" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+          <rect x="190" y="190" width="180" height="14" rx="4" fill="#0f172a"/>
+          <g id="e1-beam" transform="rotate(0 280 102)" style="transition:transform .25s ease">
+            <rect x="30" y="86" width="500" height="16" rx="4" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="280" y="80" text-anchor="middle" font-size="11" font-weight="bold">50 cm</text>
+            <g id="e1-w1g" transform="translate(200,102)"><line x1="0" y1="0" x2="0" y2="34" stroke="#0f172a" stroke-width="2.5"/><polygon points="-22,34 22,34 26,72 -26,72" fill="#f59e0b" stroke="#0f172a" stroke-width="2.5"/><text x="0" y="57" text-anchor="middle" font-size="12" font-weight="bold">W₁ (?)</text></g>
+            <g id="e1-w2g" transform="translate(380,102)"><line x1="0" y1="0" x2="0" y2="34" stroke="#0f172a" stroke-width="2.5"/><rect x="-24" y="34" width="48" height="38" rx="6" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5"/><text id="e1-w2t" x="0" y="58" text-anchor="middle" font-size="12" font-weight="bold">1.0 N</text></g>
+          </g>
+        </svg><div id="e1-st" class="status-pill">Adjust W₂, d₂, and d₁ to balance the scale</div>`,
+        ctrlHtml: `<h3>⚖️ Controls</h3>
+          <div class="s-group"><div class="s-head"><span>Known Weight W₂</span><span class="s-val" id="e1-w2v">1.0 N</span></div><input id="e1-w2" type="range" class="sl" min="1" max="2" step="0.5" value="1" oninput="e1Upd()"></div>
+          <div class="s-group"><div class="s-head"><span>Distance d₂</span><span class="s-val" id="e1-d2v">20 cm</span></div><input id="e1-d2" type="range" class="sl" min="10" max="40" step="1" value="20" oninput="e1Upd()"></div>
+          <div class="s-group"><div class="s-head"><span>Distance d₁</span><span class="s-val" id="e1-d1v">16 cm</span></div><input id="e1-d1" type="range" class="sl" min="10" max="40" step="1" value="16" oninput="e1Upd()"></div>
+          <button class="btn btn-blue" onclick="e1Rec()">+ Record Reading</button>
+          <button class="btn btn-green" onclick="e1Calc()">🧮 Calculate W₁</button>`,
+        extraHtml: `<div class="table-wrap"><table class="obs"><thead><tr><th>S.No</th><th>W₂ (N)</th><th>d₂ (cm)</th><th>d₁ (cm)</th><th>W₂×d₂</th><th>W₁ (N)</th></tr></thead><tbody id="e1-tb"><tr><td colspan="6">No readings yet</td></tr></tbody></table></div>`
+      });
+    }
+    function e1Upd() {
+      const w2 = +document.getElementById('e1-w2').value, d2 = +document.getElementById('e1-d2').value, d1 = +document.getElementById('e1-d1').value;
+      document.getElementById('e1-w2v').textContent = w2.toFixed(1) + ' N'; document.getElementById('e1-d2v').textContent = d2 + ' cm'; document.getElementById('e1-d1v').textContent = d1 + ' cm';
+      document.getElementById('e1-w2t').textContent = w2.toFixed(1) + ' N';
+      document.getElementById('e1-w1g').setAttribute('transform', `translate(${280 - d1 * 5},102)`);
+      document.getElementById('e1-w2g').setAttribute('transform', `translate(${280 + d2 * 5},102)`);
+      const diff = (w2 * d2) - (e1Unk * d1);
+      document.getElementById('e1-beam').setAttribute('transform', `rotate(${Math.max(-17, Math.min(17, diff * 0.9))} 280 102)`);
+      const st = document.getElementById('e1-st');
+      if (Math.abs(diff) <= 0.8) { st.textContent = '✓ Balanced!'; st.className = 'status-pill ok'; }
+      else { st.textContent = diff > 0 ? 'Tilts right' : 'Tilts left'; st.className = 'status-pill warn'; }
+    }
+    function e1Rec() {
+      const w2 = +document.getElementById('e1-w2').value, d2 = +document.getElementById('e1-d2').value, d1 = +document.getElementById('e1-d1').value, p = w2 * d2;
+      e1Rows.push({ w2, d2, d1, p, w1: p / d1 }); sfx('chime');
+      document.getElementById('e1-tb').innerHTML = e1Rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.w2.toFixed(1)}</td><td>${r.d2}</td><td>${r.d1}</td><td>${r.p.toFixed(1)}</td><td><b>${r.w1.toFixed(2)}</b></td></tr>`).join('');
+    }
+    function e1Calc() {
+      if (!e1Rows.length) { toast('Please record a reading first!'); return; }
+      const avg = e1Rows.reduce((a, b) => a + b.w1, 0) / e1Rows.length;
+      document.getElementById('calc-b-1').innerHTML = `Formula: <b>W₁ = (W₂ × d₂) / d₁</b><br>Average W₁ = <b>${avg.toFixed(2)} N</b>`;
+      document.getElementById('conc-1').textContent = `The unknown weight W₁ is ${avg.toFixed(2)} N.`; markDone(1);
+    }
+
+    let e2Rows = [], e2F = 10;
+    function e2() {
+      e2Rows = [];
+      return shell({
+        id: 2, title: '2. Focal Length of a Convex Lens (u-v method)',
+        aim: 'To find the focal length f = (uv)/(u+v) of a convex lens.',
+        stageHtml: `<svg viewBox="0 0 560 200" class="w-full" style="max-width:520px">
+          <rect x="20" y="150" width="520" height="12" rx="4" fill="#334155"/>
+          <ellipse cx="280" cy="90" rx="14" ry="58" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+          <g id="e2-obj" transform="translate(140,90)"><rect x="-8" y="-44" width="16" height="44" fill="#dc2626" rx="3"/><text x="0" y="76" text-anchor="middle" font-size="11" font-weight="bold">Object (u)</text></g>
+          <g id="e2-scr" transform="translate(420,90)"><rect x="-5" y="-54" width="10" height="108" fill="#0f172a"/><text x="0" y="76" text-anchor="middle" font-size="11" font-weight="bold">Screen (v)</text></g>
+        </svg><div id="e2-st" class="status-pill">Adjust u and v to get a sharp image</div>`,
+        ctrlHtml: `<h3>🔍 Optical Bench</h3>
+          <div class="s-group"><div class="s-head"><span>Object Distance (u)</span><span class="s-val" id="e2-uv">20 cm</span></div><input id="e2-u" type="range" class="sl" min="15" max="35" step="1" value="20" oninput="e2Upd()"></div>
+          <div class="s-group"><div class="s-head"><span>Image Distance (v)</span><span class="s-val" id="e2-vv">20.0 cm</span></div><input id="e2-v" type="range" class="sl" min="12" max="35" step="0.5" value="20" oninput="e2Upd()"></div>
+          <button class="btn btn-blue" onclick="e2Rec()">+ Record Reading</button>
+          <button class="btn btn-green" onclick="e2Calc()">🧮 Calculate f</button>`,
+        extraHtml: `<div class="table-wrap"><table class="obs"><thead><tr><th>S.No</th><th>u (cm)</th><th>v (cm)</th><th>f = (uv)/(u+v) (cm)</th></tr></thead><tbody id="e2-tb"><tr><td colspan="4">No readings yet</td></tr></tbody></table></div>`
+      });
+    }
+    function e2Upd() {
+      const u = +document.getElementById('e2-u').value, v = +document.getElementById('e2-v').value;
+      document.getElementById('e2-uv').textContent = u + ' cm'; document.getElementById('e2-vv').textContent = v.toFixed(1) + ' cm';
+      document.getElementById('e2-obj').setAttribute('transform', `translate(${280 - u * 6.5},90)`);
+      document.getElementById('e2-scr').setAttribute('transform', `translate(${280 + v * 6.5},90)`);
+      const exactV = (u * e2F) / (u - e2F), st = document.getElementById('e2-st');
+      if (Math.abs(v - exactV) <= 0.8) { st.textContent = '✓ Sharp inverted image!'; st.className = 'status-pill ok'; }
+      else { st.textContent = `Blurred (target v ≈ ${exactV.toFixed(1)} cm)`; st.className = 'status-pill warn'; }
+    }
+    function e2Rec() {
+      const u = +document.getElementById('e2-u').value, v = +document.getElementById('e2-v').value;
+      e2Rows.push({ u, v, f: (u * v) / (u + v) }); sfx('chime');
+      document.getElementById('e2-tb').innerHTML = e2Rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.u}</td><td>${r.v.toFixed(1)}</td><td><b>${r.f.toFixed(2)}</b></td></tr>`).join('');
+    }
+    function e2Calc() {
+      if (!e2Rows.length) { toast('Please record a reading first!'); return; }
+      const avg = e2Rows.reduce((a, b) => a + b.f, 0) / e2Rows.length;
+      document.getElementById('calc-b-2').innerHTML = `Formula: <b>f = (uv) / (u+v)</b><br>Average f = <b>${avg.toFixed(2)} cm</b>`;
+      document.getElementById('conc-2').textContent = `The focal length of the convex lens is ${avg.toFixed(2)} cm.`; markDone(2);
+    }
+
+    let e3Rows = [], e3TrueR = 2.0;
+    function e3() {
+      e3Rows = [];
+      return shell({
+        id: 3, title: '3. Determination of Resistivity (ρ)',
+        aim: 'To determine resistivity ρ = (R·A)/L using resistance R = V/I and screw gauge diameter d.',
+        stageHtml: `<div style="font-size:64px">🔌</div><div id="e3-st" class="status-pill">Adjust Rheostat (I) and Screw Gauge HSC</div>`,
+        ctrlHtml: `<h3>🔌 Circuit Controls</h3>
+          <div class="s-group"><div class="s-head"><span>Current (I)</span><span class="s-val" id="e3-iv">0.5 A</span></div><input id="e3-i" type="range" class="sl" min="0.2" max="1.6" step="0.1" value="0.5" oninput="document.getElementById('e3-iv').textContent=(+this.value).toFixed(1)+' A'"></div>
+          <div class="s-group"><div class="s-head"><span>Screw Gauge HSC</span><span class="s-val" id="e3-hv">56</span></div><input id="e3-h" type="range" class="sl" min="40" max="80" step="1" value="56" oninput="document.getElementById('e3-hv').textContent=this.value"></div>
+          <button class="btn btn-blue" onclick="e3Rec()">+ Record V, I</button>
+          <button class="btn btn-green" onclick="e3Calc()">🧮 Calculate ρ</button>`,
+        extraHtml: `<div class="table-wrap"><table class="obs"><thead><tr><th>S.No</th><th>I (A)</th><th>V (V)</th><th>R = V/I (Ω)</th></tr></thead><tbody id="e3-tb"><tr><td colspan="4">No readings yet</td></tr></tbody></table></div>`
+      });
+    }
+    function e3Rec() {
+      const i = +document.getElementById('e3-i').value, v = i * e3TrueR;
+      e3Rows.push({ i, v, r: v / i }); sfx('chime');
+      document.getElementById('e3-tb').innerHTML = e3Rows.map((x, idx) => `<tr><td>${idx + 1}</td><td>${x.i.toFixed(1)}</td><td>${x.v.toFixed(1)}</td><td><b>${x.r.toFixed(2)}</b></td></tr>`).join('');
+    }
+    function e3Calc() {
+      if (!e3Rows.length) { toast('Record readings first!'); return; }
+      const avgR = e3Rows.reduce((a, b) => a + b.r, 0) / e3Rows.length;
+      const d = (+document.getElementById('e3-h').value) * 0.01, rad = (d / 2) * 1e-3, A = Math.PI * rad * rad, rho = avgR * A;
+      document.getElementById('calc-b-3').innerHTML = `Average R = <b>${avgR.toFixed(2)} Ω</b> | d = ${d.toFixed(2)} mm | ρ = <b>${(rho * 1e6).toFixed(3)} × 10⁻⁶ Ω·m</b>`;
+      document.getElementById('conc-3').textContent = `The resistivity of the given coil is ${(rho * 1e6).toFixed(3)} × 10⁻⁶ Ω·m.`; markDone(3);
+    }
+
+    let e4D = { A: false, B: false };
+    function e4() {
+      e4D = { A: false, B: false };
+      return shell({
+        id: 4, title: '4. Exothermic and Endothermic Reactions',
+        aim: 'To identify exothermic and endothermic reactions by observing temperature change.',
+        stageHtml: `<div class="row" style="justify-content:center;gap:28px">
+          <div style="text-align:center"><div id="e4-a" style="width:110px;height:120px;border:4px solid #0f172a;border-top:none;border-radius:0 0 20px 20px;background:#bae6fd;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px"><span id="e4-ta">25°C</span></div><div style="font-size:12px;font-weight:800;margin-top:4px">Beaker A (NaOH)</div></div>
+          <div style="text-align:center"><div id="e4-b" style="width:110px;height:120px;border:4px solid #0f172a;border-top:none;border-radius:0 0 20px 20px;background:#bae6fd;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px"><span id="e4-tb">25°C</span></div><div style="font-size:12px;font-weight:800;margin-top:4px">Beaker B (NH₄NO₃)</div></div>
+        </div><div id="e4-st" class="status-pill">Mix both samples</div>`,
+        ctrlHtml: `<h3>🌡️ Add Samples</h3><button class="btn btn-amber" onclick="e4Mix('A')">+ Add Sample A (NaOH)</button><button class="btn btn-blue" onclick="e4Mix('B')">+ Add Sample B (NH₄NO₃)</button>`
+      });
+    }
+    function e4Mix(w) {
+      sfx('click'); e4D[w] = true;
+      if (w === 'A') { document.getElementById('e4-a').style.background = '#fca5a5'; document.getElementById('e4-ta').textContent = '49°C'; }
+      else { document.getElementById('e4-b').style.background = '#67e8f9'; document.getElementById('e4-tb').textContent = '18°C'; }
+      if (e4D.A && e4D.B) {
+        document.getElementById('calc-b-4').innerHTML = 'Sample A: ΔT = +24°C | Sample B: ΔT = −7°C';
+        document.getElementById('conc-4').textContent = 'Sample A (NaOH) is Exothermic; Sample B (NH₄NO₃) is Endothermic.'; markDone(4);
+      }
+    }
+
+    let e5G = 0;
+    function e5() {
+      e5G = 0;
+      return shell({
+        id: 5, title: '5. Solubility of a Salt',
+        aim: 'To determine unsaturated, saturated, and supersaturated solutions in 100 mL water.',
+        stageHtml: `<div style="width:150px;height:130px;border:4px solid #0f172a;border-top:none;border-radius:0 0 22px 22px;background:#bae6fd;display:flex;align-items:center;justify-content:center;font-weight:900" id="e5-b">100 mL Water</div><div id="e5-st" class="status-pill">Add salt packets</div>`,
+        ctrlHtml: `<h3>🧂 Salt Packets</h3><button class="btn btn-blue" onclick="e5Add(25)">+ 25 g</button><button class="btn btn-amber" onclick="e5Add(11)">+ 11 g</button><button class="btn btn-purple" onclick="e5Add(1)">+ 1 g</button>`
+      });
+    }
+    function e5Add(g) {
+      e5G += g; sfx('click');
+      let t = e5G < 36 ? 'Unsaturated' : (e5G === 36 ? 'Saturated' : 'Supersaturated');
+      document.getElementById('e5-b').textContent = `${e5G} g (${t})`;
+      document.getElementById('e5-st').textContent = `Total: ${e5G} g → ${t}`;
+      if (e5G >= 37) {
+        document.getElementById('calc-b-5').innerHTML = 'Saturation point = 25g + 11g = <b>36 g</b>';
+        document.getElementById('conc-5').textContent = '36 g of salt is required to form a saturated solution in 100 mL water.'; markDone(5);
+      }
+    }
+
+    function e6() {
+      return shell({
+        id: 6, title: '6. Testing Water of Hydration (CuSO₄·5H₂O)',
+        aim: 'To identify whether the given salt is hydrated.',
+        stageHtml: `<div id="e6-f" class="hidden anim-flame" style="font-size:48px">🔥</div><div id="e6-st" class="status-pill">Heat the crystal</div>`,
+        ctrlHtml: `<h3>🔥 Control</h3><button class="btn btn-amber" onclick="e6Heat()">🔥 Heat Salt</button>`
+      });
+    }
+    function e6Heat() {
+      sfx('click'); document.getElementById('e6-f').classList.remove('hidden');
+      document.getElementById('e6-st').textContent = '✓ Blue turns white & water droplets appear!'; document.getElementById('e6-st').className = 'status-pill ok';
+      document.getElementById('calc-b-6').innerHTML = 'Water droplets condensed on the cooler sides of the test tube.';
+      document.getElementById('conc-6').textContent = 'The given salt is hydrated (contains water of crystallization).'; markDone(6);
+    }
+
+    let e7Sam = 'acid';
+    function e7() {
+      e7Sam = 'acid';
+      return shell({
+        id: 7, title: '7. Test to Identify Acid or Base',
+        aim: 'To identify acid or base using indicators and Na₂CO₃.',
+        stageHtml: `<div id="e7-tube" style="width:74px;height:130px;border:4px solid #0f172a;border-top:none;border-radius:0 0 36px 36px;background:#e2e8f0"></div><div id="e7-st" class="status-pill">Select a sample and reagent</div>`,
+        ctrlHtml: `<h3>💧 Reagents</h3>
+          <div class="row"><button class="btn btn-red" onclick="e7Sam='acid'">Sample A (Acid)</button><button class="btn btn-blue" onclick="e7Sam='base'">Sample B (Base)</button></div>
+          <button class="btn btn-purple" onclick="e7Do('phen')">Phenolphthalein</button>
+          <button class="btn btn-amber" onclick="e7Do('meth')">Methyl Orange</button>`
+      });
+    }
+    function e7Do(k) {
+      sfx('click');
+      const tube = document.getElementById('e7-tube');
+      const isA = e7Sam === 'acid';
+      if (k === 'phen') tube.style.background = isA ? '#f1f5f9' : '#f472b6';
+      else tube.style.background = isA ? '#fb7185' : '#facc15';
+      document.getElementById('e7-st').textContent = `✓ Identified as ${isA ? 'Acid' : 'Base'}`;
+      document.getElementById('calc-b-7').innerHTML = `Sample tested with ${k === 'phen' ? 'Phenolphthalein' : 'Methyl Orange'}.`;
+      document.getElementById('conc-7').textContent = `The given sample is an ${isA ? 'Acid' : 'Base'}.`; markDone(7);
+    }
+
+    function e8() {
+      return shell({
+        id: 8, title: '8. Photosynthesis – Hydrilla Funnel Experiment',
+        aim: 'To prove oxygen is evolved during photosynthesis.',
+        stageHtml: `<div style="font-size:64px">🌿</div><div id="e8-st" class="status-pill">Increase sunlight and test with glowing splint</div>`,
+        ctrlHtml: `<h3>☀️ Controls</h3>
+          <div class="s-group"><div class="s-head"><span>Sunlight</span><span class="s-val" id="e8-sv">0%</span></div><input id="e8-s" type="range" class="sl" min="0" max="100" value="0" oninput="document.getElementById('e8-sv').textContent=this.value+'%'"></div>
+          <button class="btn btn-red" onclick="e8M()">🔥 Test with Glowing Splint</button>`
+      });
+    }
+    function e8M() {
+      if (+document.getElementById('e8-s').value < 20) { toast('Increase sunlight first!'); return; }
+      sfx('chime'); document.getElementById('e8-st').textContent = '✓ Splint burns brightly! Oxygen confirmed.';
+      document.getElementById('calc-b-8').innerHTML = 'Gas evolved near the test tube mouth supports combustion (O₂).';
+      document.getElementById('conc-8').textContent = 'Oxygen is evolved during photosynthesis.'; markDone(8);
+    }
+
+    let e9P = new Set();
+    function e9() {
+      e9P = new Set();
+      return shell({
+        id: 9, title: '9. Parts of a Flower (Hibiscus Dissection)',
+        aim: 'To dissect and identify the 4 whorls of a Hibiscus flower.',
+        stageHtml: `<div style="font-size:74px">🌺</div><div id="e9-st" class="status-pill">Dissect all 4 whorls</div>`,
+        ctrlHtml: `<h3>🌺 Whorls</h3>
+          <button class="btn btn-green" onclick="e9Do('Calyx')">Calyx</button>
+          <button class="btn btn-red" onclick="e9Do('Corolla')">Corolla</button>
+          <button class="btn btn-amber" onclick="e9Do('Androecium')">Androecium</button>
+          <button class="btn btn-purple" onclick="e9Do('Gynoecium')">Gynoecium</button>`
+      });
+    }
+    function e9Do(k) {
+      e9P.add(k); sfx('click');
+      document.getElementById('e9-st').textContent = `Dissected: ${e9P.size} / 4 (${k})`;
+      if (e9P.size === 4) {
+        document.getElementById('calc-b-9').innerHTML = 'All 4 whorls (Calyx, Corolla, Androecium, Gynoecium) dissected.';
+        document.getElementById('conc-9').textContent = 'The parts of a Hibiscus flower are identified.'; markDone(9);
+      }
+    }
+
+    function e10() {
+      return shell({
+        id: 10, title: '10. Law of Dominance (Mendel Monohybrid Cross)',
+        aim: 'To study the F₂ phenotypic (3:1) and genotypic (1:2:1) ratios.',
+        stageHtml: `<div id="e10-g" class="hidden" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%;max-width:340px;text-align:center;font-weight:800;font-size:13px">
+          <div style="background:#cbd5e1;padding:8px;border-radius:8px">F₂</div><div style="background:#cbd5e1;padding:8px;border-radius:8px">T</div><div style="background:#cbd5e1;padding:8px;border-radius:8px">t</div>
+          <div style="background:#cbd5e1;padding:8px;border-radius:8px">T</div><div style="background:#bbf7d0;padding:10px;border:2px solid #16a34a;border-radius:8px">TT (Tall)</div><div style="background:#bbf7d0;padding:10px;border:2px solid #16a34a;border-radius:8px">Tt (Tall)</div>
+          <div style="background:#cbd5e1;padding:8px;border-radius:8px">t</div><div style="background:#bbf7d0;padding:10px;border:2px solid #16a34a;border-radius:8px">Tt (Tall)</div><div style="background:#fef08a;padding:10px;border:2px solid #ca8a04;border-radius:8px">tt (Dwarf)</div>
+        </div><div id="e10-st" class="status-pill">Click to perform cross</div>`,
+        ctrlHtml: `<h3>🧬 Cross</h3><button class="btn btn-green" onclick="e10Go()">🧬 Cross TT × tt</button>`
+      });
+    }
+    function e10Go() {
+      sfx('chime'); document.getElementById('e10-g').classList.remove('hidden');
+      document.getElementById('e10-st').textContent = '✓ Phenotypic: 3:1 | Genotypic: 1:2:1';
+      document.getElementById('calc-b-10').innerHTML = 'Phenotypic ratio: <b>3:1</b> | Genotypic ratio: <b>1:2:1</b>';
+      document.getElementById('conc-10').textContent = 'Mendel\'s monohybrid cross ratios (3:1 and 1:2:1) are verified.'; markDone(10);
+    }
+
+    function e11() {
+      return shell({
+        id: 11, title: '11. T.S. of Dicot Stem and Dicot Root',
+        aim: 'To identify dicot stem and root slides under a microscope.',
+        stageHtml: `<div style="font-size:64px">🔬</div><div id="e11-st" class="status-pill">Select a slide</div>`,
+        ctrlHtml: `<h3>🔬 Slides</h3><button class="btn btn-green" onclick="e11P('s')">Dicot Stem</button><button class="btn btn-blue" onclick="e11P('r')">Dicot Root</button>`
+      });
+    }
+    function e11P(t) {
+      sfx('click'); const isS = t === 's';
+      document.getElementById('e11-st').textContent = `✓ ${isS ? 'Dicot Stem' : 'Dicot Root'} identified`;
+      document.getElementById('calc-b-11').innerHTML = isS ? 'Vascular bundles arranged in a ring (conjoint, collateral, open).' : 'Radial vascular bundles with tetrarch xylem and Casparian strips.';
+      document.getElementById('conc-11').textContent = `The given slide is ${isS ? 'Dicot Stem' : 'Dicot Root'}.`; markDone(11);
+    }
+
+    function e12() {
+      return shell({
+        id: 12, title: '12. Models – Human Heart & Human Brain',
+        aim: 'To identify and describe models of the human heart and brain.',
+        stageHtml: `<div id="e12-ic" class="anim-heart" style="font-size:84px">🫀</div><div id="e12-st" class="status-pill">Select a model</div>`,
+        ctrlHtml: `<h3>🫀 Models</h3><button class="btn btn-red" onclick="e12P('h')">Human Heart</button><button class="btn btn-purple" onclick="e12P('b')">Human Brain</button>`
+      });
+    }
+    function e12P(o) {
+      sfx('click'); document.getElementById('e12-ic').textContent = o === 'h' ? '🫀' : '🧠';
+      document.getElementById('e12-st').textContent = '✓ Identified';
+      document.getElementById('calc-b-12').innerHTML = o === 'h' ? '4 chambers (2 auricles, 2 ventricles), pericardium, valves.' : 'Forebrain, midbrain, hindbrain protected by 3 meninges.';
+      document.getElementById('conc-12').textContent = `The given model is Human ${o === 'h' ? 'Heart' : 'Brain'}.`; markDone(12);
+    }
+
+    function e13() {
+      return shell({
+        id: 13, title: '13. Identification of Blood Cells (RBC & WBC)',
+        aim: 'To identify RBC and WBC under a compound microscope.',
+        stageHtml: `<div id="e13-ic" style="font-size:74px">🔴</div><div id="e13-st" class="status-pill">Select a cell slide</div>`,
+        ctrlHtml: `<h3>🩸 Blood Cells</h3><button class="btn btn-red" onclick="e13P('r')">RBC</button><button class="btn btn-blue" onclick="e13P('w')">WBC</button>`
+      });
+    }
+    function e13P(c) {
+      sfx('click'); document.getElementById('e13-ic').textContent = c === 'r' ? '🔴' : '⚪';
+      document.getElementById('e13-st').textContent = '✓ Identified';
+      document.getElementById('calc-b-13').innerHTML = c === 'r' ? 'RBC: Biconcave disc, no nucleus, carries oxygen via haemoglobin.' : 'WBC: Nucleated, amoeboid movement, provides immunity.';
+      document.getElementById('conc-13').textContent = `The given slide is ${c === 'r' ? 'RBC' : 'WBC'}.`; markDone(13);
+    }
+
+    function e14() {
+      return shell({
+        id: 14, title: '14. Endocrine Glands (Thyroid & Pancreas)',
+        aim: 'To identify thyroid gland and pancreas models.',
+        stageHtml: `<div id="e14-ic" style="font-size:74px">🦋</div><div id="e14-st" class="status-pill">Select a gland model</div>`,
+        ctrlHtml: `<h3>🦋 Glands</h3><button class="btn btn-red" onclick="e14P('t')">Thyroid Gland</button><button class="btn btn-amber" onclick="e14P('p')">Pancreas</button>`
+      });
+    }
+    function e14P(g) {
+      sfx('click'); document.getElementById('e14-ic').textContent = g === 't' ? '🦋' : '🩸';
+      document.getElementById('e14-st').textContent = '✓ Identified';
+      document.getElementById('calc-b-14').innerHTML = g === 't' ? 'Thyroid: Secretes T₃, T₄ (personality hormone). Deficiency causes goitre.' : 'Pancreas: Islets of Langerhans secrete insulin and glucagon.';
+      document.getElementById('conc-14').textContent = `The given model is ${g === 't' ? 'Thyroid Gland' : 'Pancreas'}.`; markDone(14);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => goHome(false));
+    else goHome(false);
+  </script>
+</body>
+</html>
